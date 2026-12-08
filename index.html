@@ -20,10 +20,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1012'/%3E%3Cpath d='M7 8l6 16h6l6-16h-5l-4 11-4-11z' fill='%23c8f031'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/anton-400-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/bracos.webp" as="image" imagesrcset="img/bracos-m.webp 720w, img/bracos.webp 1254w" imagesizes="(max-width:820px) 94vw, 53vw" fetchpriority="high">
-<link rel="stylesheet" href="estilo.css?v=2">
+<link rel="stylesheet" href="estilo.css?v=3">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="app.js?v=2" defer></script>
+<script src="app.js?v=3" defer></script>
 </head>
 <body>
 <header class="topo">
@@ -96,7 +96,7 @@
   <h2 id="t-vid">Aperte o <em>play</em></h2>
   <ul class="fones">
     <li><button class="fone" type="button" data-video="video/dez.mp4" aria-label="Assistir: Só 1 em cada 10"><video src="video/dez-loop.mp4" poster="img/v-dez.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span></button><p>Só 1 em cada 10</p></li>
-    <li><button class="fone" type="button" data-video="video/natal.mp4" aria-label="Assistir: E se a Coca-Cola tivesse um site natalino?"><video src="video/natal-loop.mp4" poster="img/v-natal.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span></button><p>E se a Coca-Cola tivesse um site natalino?</p></li>
+    <li><button class="fone" type="button" data-video="video/natal-trilha.mp4" aria-label="Assistir: E se a Coca-Cola tivesse um site natalino?"><video src="video/natal-loop.mp4" poster="img/v-natal.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span></button><p>E se a Coca-Cola tivesse um site natalino?</p></li>
     <li><button class="fone" type="button" data-video="video/bastidores.mp4" aria-label="Assistir: Bastidores de um vídeo animado"><video src="video/bastidores-loop.mp4" poster="img/v-bastidores.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span></button><p>Bastidores de um vídeo animado</p></li>
   </ul>
 </section>
@@ -130,6 +130,7 @@
     <a class="botao cheio grande" href="https://wa.me/558398804699" target="_blank" rel="noopener"><img src="img/icones/whatsapp.svg" width="28" height="28" alt="">Chamar no WhatsApp</a>
     <p class="redes"><a href="https://www.instagram.com/viitor_higino/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/Viitor-Dev" target="_blank" rel="noopener">GitHub</a></p>
   </div>
+  <a class="subir" href="#inicio"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar ao topo</a>
 </section>
 </main>
 <dialog id="cinema" aria-label="Vídeo"><button type="button" class="fechar" aria-label="Fechar vídeo">Fechar</button><video controls playsinline preload="none"></video></dialog>

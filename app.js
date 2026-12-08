@@ -49,6 +49,7 @@ function desenhar() {
 $$('.faixa p').forEach(p => p.textContent = 'Sites • Vídeos • Edição • Google Meu Negócio • '.repeat(6));
 medir(); document.fonts.ready.then(() => { medir(); desenhar(); });
 addEventListener('resize', () => { medir(); if (calmo) desenhar(); });
+$('.subir').addEventListener('click', e => { e.preventDefault(); scrollTo({top: 0, behavior: calmo ? 'auto' : 'smooth'}); });
 /* vídeos: prévia muda quando aparece, vídeo inteiro com som no clique */
 const cinema = $('#cinema'), filme = $('#cinema video');
 $$('.fone').forEach(b => b.addEventListener('click', () => { filme.src = b.dataset.video; filme.poster = b.querySelector('video').poster; cinema.showModal(); filme.play().catch(() => {}); }));

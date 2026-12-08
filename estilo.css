@@ -180,3 +180,9 @@ li:first-child>.fone,li:last-child>.fone,li:nth-child(2)>.fone{transform:none}
 .contato{display:flex;flex-direction:column}.contato .pose{order:3;left:50%;height:auto}.contato .disco{left:50%;top:auto;bottom:-8%}
 }
 @media (prefers-reduced-motion:reduce){.fone,.fundo,.abrir,.play,.tela,.cel{transition:none}}
+
+.subir{position:absolute;z-index:3;right:var(--borda);bottom:clamp(22px,4vh,40px);display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px 0 18px;border-radius:99px;background:var(--claro);color:var(--preto);font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 0 0 2px var(--preto);transition:transform .18s,background .18s}
+.subir:hover{background:var(--limao);transform:translateY(-3px)}.subir:active{transform:scale(.98)}
+.subir svg{transition:translate .18s}.subir:hover svg{translate:0 -3px}
+@media (max-width:820px),(max-aspect-ratio:1/1){.subir{right:50%;translate:50% 0;bottom:max(20px,env(safe-area-inset-bottom));white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.subir,.subir svg{transition:none}}
