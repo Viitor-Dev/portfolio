@@ -1,374 +1,133 @@
-// Etiqueta rasgada, personagem que reage ao ponteiro e ao toque.
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const eu = document.getElementById('personagem');
-const palco = document.getElementById('palco');
-const fim = document.querySelector('.final');
-const poses = Object.fromEntries([...eu.querySelectorAll('.pose')].map((p) => [p.dataset.pose, p]));
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const palco = $('.palco'), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const limite = (v, a, b) => Math.min(b, Math.max(a, v));
 
-// Borda de papel rasgado, sempre igual entre visitas
-let s = 11;
-const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-for (const el of document.querySelectorAll('[data-rasgo]')) {
-  const pts = [];
-  const lado = (n, f) => { for (let i = 0; i <= n; i++) pts.push(f(i / n, r() * 1.5)); };
-  lado(30, (t, j) => `${t * 100}% ${j}%`);
-  lado(14, (t, j) => `${100 - j}% ${t * 100}%`);
-  lado(30, (t, j) => `${100 - t * 100}% ${100 - j * 2}%`);
-  lado(14, (t, j) => `${j}% ${100 - t * 100}%`);
-  el.style.clipPath = `polygon(${pts.join(',')})`;
+/* nome de ponta a ponta */
+const linha = $('h1 .linha'), abre = {v: 0};
+function ajustar() {
+  const W = palco.clientWidth, H = palco.clientHeight, emPe = getComputedStyle(linha).flexDirection === 'column';
+  palco.style.setProperty('--fs', '100px');
+  const w = linha.offsetWidth;
+  let fs = 100 * W * (emPe ? .86 : .945) / w;
+  if (emPe) fs = Math.min(fs, H * .165);
+  palco.style.setProperty('--fs', fs + 'px');
+  palco.style.setProperty('--sy', emPe ? 1 : limite(H * .39 / (fs * 1.0), .9, 1.45));
+  palco.style.setProperty('--nt', (emPe ? Math.max(H * .085, 72) : H * .085) + 'px');
 }
 
-const mostrar = (nome) => { for (const k in poses) poses[k].classList.toggle('ativa', k === nome); };
-let volta;
-const baloes = () => document.querySelectorAll('.balao');
-let cliques = 0;
-eu.addEventListener('click', () => {
-  cliques++;
-  baloes().forEach((b) => { b.textContent = cliques === 1 ? 'ei, calma!' : 'de novo?!'; b.classList.remove('fora'); });
-  clearTimeout(eu._b);
-  eu._b = setTimeout(() => baloes().forEach((b) => b.classList.add('fora')), 1500);
-  mostrar('surpresa');
-  eu.classList.remove('susto');
-  void eu.offsetWidth;
-  eu.classList.add('susto');
-  clearTimeout(volta);
-  volta = setTimeout(() => mostrar('parado'), 900);
+/* túnel: molduras de luz que somem no fundo. "viagem" avança com o tempo e com a rolagem */
+const cv = $('#tunel'), cx = cv.getContext('2d');
+let W, H, viagem = 0, prog = 0, mx = 0, my = 0, ax = 0, ay = 0;
+const N = 15, pontos = Array.from({length: 90}, () => [Math.random() * 2 - 1, Math.random() * 2 - 1, Math.random()]);
+function medir() {
+  const d = Math.min(devicePixelRatio || 1, 1.5); W = palco.clientWidth; H = palco.clientHeight;
+  cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); if (document.fonts.check('100px Anton')) ajustar();
+}
+function desenhar() {
+  cx.clearRect(0, 0, W, H);
+  const vx = W * .5 + mx * 60, vy = H * .5 + my * 40;
+  const g = cx.createRadialGradient(vx, vy, 0, vx, vy, Math.max(W, H) * .42);
+  g.addColorStop(0, 'rgba(200,240,49,.6)'); g.addColorStop(.25, 'rgba(120,165,20,.26)'); g.addColorStop(1, 'rgba(15,16,18,0)');
+  cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+  const base = viagem % 1, n0 = Math.floor(viagem);
+  for (let i = N; i >= 0; i--) {
+    const z = i + 1 - base; if (z < .12) continue;
+    const e = 1.15 / z, w = W * e, h = H * e, k = limite(1 - z / N, 0, 1) * limite((z - .12) * 2, 0, 1);
+    const x = W / 2 + (vx - W / 2) * (1 - e) , y = H / 2 + (vy - H / 2) * (1 - e), azul = (n0 + i) % 5 === 0;
+    cx.beginPath(); cx.roundRect(x - w / 2, y - h / 2, w, h, 60 * e);
+    for (const [l, a] of [[34, .06], [14, .16], [4, 1]]) {
+      cx.lineWidth = Math.max(.6, l * e); cx.strokeStyle = azul ? `rgba(84,102,255,${a * k})` : `rgba(200,240,49,${a * k})`; cx.stroke();
+    }
+  }
+  for (const p of pontos) {
+    const z = ((p[2] * N - viagem) % N + N) % N + .25, e = 1 / z, x = vx + p[0] * W * .62 * e, y = vy + p[1] * H * .62 * e;
+    cx.fillStyle = `rgba(244,241,232,${limite(1 - z / N, 0, .8)})`; const t = limite(2.2 * e, .7, 3.5); cx.fillRect(x, y, t, t);
+  }
+}
+
+$$('.faixa p').forEach(p => p.textContent = 'Sites • Vídeos • Edição • Google Meu Negócio • '.repeat(6));
+medir(); document.fonts.ready.then(() => { medir(); desenhar(); });
+addEventListener('resize', () => { medir(); if (calmo) desenhar(); });
+/* vídeos: prévia muda quando aparece, vídeo inteiro com som no clique */
+const cinema = $('#cinema'), filme = $('#cinema video');
+$$('.fone').forEach(b => b.addEventListener('click', () => { filme.src = b.dataset.video; filme.poster = b.querySelector('video').poster; cinema.showModal(); filme.play().catch(() => {}); }));
+$('.fechar').addEventListener('click', () => cinema.close());
+cinema.addEventListener('click', e => { if (e.target === cinema) cinema.close(); });
+cinema.addEventListener('close', () => { filme.pause(); filme.removeAttribute('src'); filme.load(); });
+if (!calmo) { const ve = new IntersectionObserver(l => l.forEach(({target: v, isIntersecting: s}) => s ? v.play().catch(() => {}) : v.pause()), {threshold: .3}); $$('.fone video').forEach(v => ve.observe(v)); }
+
+if (calmo || !window.gsap) { viagem = .4; desenhar(); $('.abertura').style.height = '100svh'; return; }
+
+/* ponteiro */
+if (matchMedia('(hover:hover)').matches) addEventListener('pointermove', e => { ax = e.clientX / innerWidth * 2 - 1; ay = e.clientY / innerHeight * 2 - 1; }, {passive: true});
+const soltas = $$('.forma').map((el, i) => ({el, f: +el.dataset.prof, i}));
+const boneco = $('.vitor img'), faixas = $$('.faixa p');
+let visivel = true, ultimo = performance.now();
+new IntersectionObserver(([e]) => visivel = e.isIntersecting).observe(palco);
+gsap.ticker.add(() => {
+  const agora = performance.now(), dt = Math.min(.05, (agora - ultimo) / 1000); ultimo = agora;
+  if (!visivel || document.hidden) return;
+  const s = 1 - Math.exp(-dt * 6); mx += (ax - mx) * s; my += (ay - my) * s;
+  viagem += dt * .32; const v = viagem + prog * 9, g = viagem; viagem = v; desenhar(); viagem = g;
+  palco.style.setProperty('--mx', mx.toFixed(4)); palco.style.setProperty('--my', my.toFixed(4));
+  boneco.style.transform = `perspective(1100px) translate3d(${mx * 26}px,${my * 10}px,0) rotateY(${mx * 7}deg) rotateX(${-my * 3}deg)`;
+  const t = agora / 1000;
+  for (const {el, f, i} of soltas) el.style.translate = `${mx * f}px ${my * f * .7 + Math.sin(t * .8 + i * 2) * 9}px`;
+  const larg = faixas[0].scrollWidth / 6, d = (t * 46 + prog * 900) % larg;
+  faixas[0].style.transform = `translateX(${-d}px)`; faixas[1].style.transform = `translateX(${d - larg}px)`;
 });
 
-if (!quieto) {
-  const alvo = {x: 0, y: 0};
-  const agora = {x: 0, y: 0};
-  addEventListener('pointermove', (e) => {
-    alvo.x = e.clientX / innerWidth - 0.5;
-    alvo.y = e.clientY / innerHeight - 0.5;
-  }, {passive: true});
-  const quadro = () => {
-    agora.x += (alvo.x - agora.x) * 0.08;
-    agora.y += (alvo.y - agora.y) * 0.08;
-    palco.style.setProperty('--x', `${agora.x * 26}px`);
-    palco.style.setProperty('--y', `${agora.y * 14}px`);
-    palco.style.setProperty('--r', `${-1.5 + agora.x * 2.4}deg`);
-    if (fim) {
-      fim.style.setProperty('--x', `${agora.x * 34}px`);
-      fim.style.setProperty('--y', `${agora.y * 16}px`);
-      fim.style.setProperty('--r', `${agora.x * 3}deg`);
-    }
-    requestAnimationFrame(quadro);
-  };
-  requestAnimationFrame(quadro);
+/* entrada */
+gsap.timeline({defaults: {ease: 'expo.out'}})
+  .fromTo(palco, {'--abre': 0}, {'--abre': 1, duration: 1.3, onUpdate: raio}, .1)
+  .fromTo('.linha b', {yPercent: 115}, {yPercent: 0, duration: 1.1, stagger: .08}, .15)
+  .fromTo('.vitor', {yPercent: 32}, {yPercent: 0, duration: 1.3}, .3)
+  .fromTo('.formas .forma, .perto', {scale: 0, rotate: -70}, {scale: 1, rotate: 0, duration: 1.2, stagger: .07}, .6)
+  .fromTo('.chamada > *, .topo', {autoAlpha: 0, y: 24}, {autoAlpha: 1, y: 0, duration: .9, stagger: .08}, .7);
+
+/* passagem: o círculo preto cresce até virar o espaço inteiro */
+function raio() {
+  const emPe = getComputedStyle(linha).flexDirection === 'column', r0 = emPe ? W * .43 : Math.min(H * .41, W * .27);
+  const r1 = Math.hypot(W, H) * .62, a = parseFloat(palco.style.getPropertyValue('--abre') || 1);
+  palco.style.setProperty('--r', (r0 * a + (r1 - r0) * abre.v) + 'px');
 }
+const tl = gsap.timeline({defaults: {ease: 'none'}, scrollTrigger: {trigger: '.abertura', start: 'top top', end: 'bottom bottom', scrub: .5, invalidateOnRefresh: true, onUpdate: s => prog = s.progress, onRefresh: raio}});
+const pe = getComputedStyle(linha).flexDirection === 'column';
+tl.to('.chamada', {yPercent: 130, duration: .2, ease: 'power1.in'}, pe ? .34 : 0)
+  .to(abre, {v: 1, duration: .5, ease: 'power2.in', onUpdate: raio}, .02)
+  .to('.vitor', {scale: pe ? 1.25 : 1.75, y: () => H * (pe ? .85 : 1.3), duration: pe ? .42 : .56, ease: pe ? 'power1.in' : 'power2.in'}, 0)
+  .to('.linha b:first-child', {xPercent: -135, duration: .4, ease: 'power2.in'}, .16)
+  .to('.linha b:last-child', {xPercent: 135, duration: .4, ease: 'power2.in'}, .16)
+  .to('.f1', {x: '-30vw', y: '30vh', scale: 2.4, rotate: -90, duration: .5, ease: 'power2.in'}, .04)
+  .to('.f2', {x: '32vw', y: '26vh', scale: 2.6, rotate: 80, duration: .5, ease: 'power2.in'}, .04)
+  .to('.f3', {x: '-46vw', y: '-20vh', scale: 4, rotate: 60, duration: .5, ease: 'power2.in'}, .04)
+  .to('.perto', {x: '-26vw', y: '10vh', scale: 1.8, duration: .3, ease: 'power1.in'}, 0)
+  .set('.faixas', {visibility: 'visible'}, .42)
+  .fromTo('.faixa.a', {xPercent: 110, rotate: 9}, {xPercent: 0, rotate: 6, duration: .34, ease: 'power3.out'}, .46)
+  .fromTo('.faixa.b', {xPercent: -110, rotate: -11}, {xPercent: 0, rotate: -7, duration: .34, ease: 'power3.out'}, .52)
+  .to({}, {duration: .14});
+addEventListener('resize', raio);
 
-// Rasgo: abre de cima para baixo com fibra, dobra e cacos, depois as duas folhas caem para os lados
-if (!quieto && window.gsap && window.ScrollTrigger) {
-  gsap.registerPlugin(ScrollTrigger);
-  document.documentElement.classList.add('rasgo-on');
-  const cartaz = palco.querySelector('.cartaz');
-  const sob = palco.querySelector('.sob');
-  const N = 110;
-  const costura = [];
-  const fibra = [];
-  let x = 47;
-  for (let i = 0; i <= N; i++) {
-    x = Math.min(56, Math.max(38, x + (r() - 0.5) * 2.6));
-    const dente = (i % 2 ? 1 : -1) * r() * 0.75;
-    costura.push(x + dente + Math.sin(i * 0.33) * 1.4);
-    fibra.push(0.35 + r() * 1.5);
-  }
-  const yDe = (i) => (i / N) * 100;
-  const poly = (base, f) => {
-    const pts = [];
-    for (let i = 0; i <= N; i++) pts.push(`${f(i).toFixed(2)}% ${yDe(i).toFixed(2)}%`);
-    return `polygon(${base[0]},${pts.join(',')},${base[1]})`;
-  };
-  const BE = ['0 0', '0 100%'];
-  const BD = ['100% 0', '100% 100%'];
-  const folha = (pai, nome) => {
-    const d = document.createElement('div');
-    d.className = `folha ${nome}`;
-    pai.append(d);
-    return d;
-  };
-  const metade = (nome, conteudo) => {
-    const m = document.createElement('div');
-    m.className = `metade ${nome}`;
-    const fora = folha(m, 'f-fora');
-    const fib = folha(m, 'f-fibra');
-    const c = document.createElement('div');
-    c.className = 'miolo';
-    c.append(conteudo);
-    m.append(c);
-    const somb = folha(m, 'f-sombra');
-    const aba = folha(m, 'f-aba');
-    palco.append(m);
-    return {m, fora, fib, c, somb, aba};
-  };
-  const copia = cartaz.cloneNode(true);
-  copia.removeAttribute('id');
-  copia.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
-  copia.setAttribute('aria-hidden', 'true');
-  copia.inert = true;
-  const E = metade('esq', cartaz);
-  const D = metade('dir', copia);
-
-  const cores = ['#e9e5da', '#e9e5da', '#c8f031', '#2b3fff', '#f6f3ea'];
-  const cacos = Array.from({length: 16}, (_, k) => {
-    const d = document.createElement('i');
-    d.className = 'caco';
-    d.setAttribute('aria-hidden', 'true');
-    d.style.setProperty('--t', `${10 + r() * 30}px`);
-    d.style.background = cores[k % cores.length];
-    d.style.clipPath = `polygon(${r() * 30}% 0,100% ${r() * 30}%,${70 + r() * 30}% 100%,0 ${60 + r() * 40}%)`;
-    palco.append(d);
-    const i = Math.floor(r() * N);
-    return {d, i, y0: yDe(i) / 100, vx: (r() > 0.5 ? 1 : -1) * (120 + r() * 340), vy: -(60 + r() * 240), giro: (r() - 0.5) * 900};
-  });
-
-  const est = {p: 0};
-  const desenhar = () => {
-    const p = est.p;
-    palco.classList.toggle('rasgando', p > 0.003);
-    const z = Math.min(1, p / 0.56);
-    const ponta = (z * z * (3 - 2 * z)) * 135;
-    const abre = (i) => Math.max(0, (ponta - yDe(i)) / 100) ** 1.3 * 15;
-    const eX = (i) => costura[i] - abre(i);
-    const dX = (i) => costura[i] + abre(i);
-    const fib = (i) => fibra[i] * Math.min(1, abre(i) / 1.2);
-    const dobra = (i) => Math.min(abre(i) * 0.6, 3.4) * (0.75 + fibra[i] * 0.16);
-    E.c.style.clipPath = poly(BE, eX);
-    D.c.style.clipPath = poly(BD, dX);
-    E.fib.style.clipPath = poly(BE, (i) => eX(i) + fib(i));
-    D.fib.style.clipPath = poly(BD, (i) => dX(i) - fib(i));
-    E.fora.style.clipPath = poly(BE, (i) => eX(i) + fib(i) + Math.min(abre(i), 1.8));
-    D.fora.style.clipPath = poly(BD, (i) => dX(i) - fib(i) - Math.min(abre(i), 1.8));
-    const faixa = (borda, f) => {
-      const a = [];
-      const b = [];
-      for (let i = 0; i <= N; i++) {
-        a.push(`${borda(i).toFixed(2)}% ${yDe(i).toFixed(2)}%`);
-        b.unshift(`${f(i).toFixed(2)}% ${yDe(i).toFixed(2)}%`);
-      }
-      return `polygon(${a.concat(b).join(',')})`;
-    };
-    E.aba.style.clipPath = faixa(eX, (i) => eX(i) - dobra(i));
-    D.aba.style.clipPath = faixa(dX, (i) => dX(i) + dobra(i));
-    E.somb.style.clipPath = faixa(eX, (i) => eX(i) - dobra(i) * 1.7);
-    D.somb.style.clipPath = faixa(dX, (i) => dX(i) + dobra(i) * 1.7);
-
-    const q = Math.max(0, (p - 0.5) / 0.5);
-    const c = q * q;
-    E.m.style.transform = q ? `translate3d(${-c * 88}%,${c * 9}%,0) rotate(${-c * 9}deg) rotateY(${c * 24}deg)` : '';
-    D.m.style.transform = q ? `translate3d(${c * 92}%,${c * 11}%,0) rotate(${c * 10}deg) rotateY(${-c * 24}deg)` : '';
-    sob.style.transform = `scale(${0.82 + 0.18 * Math.min(1, p * 1.3)})`;
-
-    const W = palco.clientWidth;
-    const H = palco.clientHeight;
-    for (const k of cacos) {
-      const t = (p - k.y0 * 0.42) / 0.5;
-      if (t <= 0 || t >= 1) {
-        k.d.style.visibility = 'hidden';
-        continue;
-      }
-      k.d.style.visibility = 'visible';
-      const xx = (costura[k.i] / 100) * W + k.vx * t;
-      const yy = k.y0 * H + k.vy * t + 900 * t * t;
-      k.d.style.transform = `translate3d(${xx}px,${yy}px,0) rotate(${k.giro * t}deg)`;
-    }
-  };
-  gsap.timeline({scrollTrigger: {trigger: palco, start: 'top top', end: '+=170%', pin: true, scrub: 0.45, anticipatePin: 1}})
-    .to(est, {p: 1, ease: 'none', onUpdate: desenhar});
-
-}
-
-// Faixas de projetos: a que recebe o mouse, o toque ou o foco abre
-const faixas = [...document.querySelectorAll('#parede .poster')];
-const abrir = (f) => faixas.forEach((p) => p.classList.toggle('ativo', p === f));
-for (const f of faixas) {
-  f.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') abrir(f); });
-  f.addEventListener('click', () => abrir(f));
-  f.addEventListener('focusin', () => abrir(f));
-}
-
-// Lanterna: o feixe sai da mão do personagem e vai até o ponteiro, nunca para trás
-const lanterna = document.querySelector('.lanterna');
-if (lanterna) {
-  const tela = document.getElementById('breu');
-  const ctx = tela.getContext('2d');
-  const boneco = document.getElementById('comLanterna');
-  const LENTE = {x: 0.7, y: 0.47}; // posição da lente na imagem do personagem
-  const alvo = {x: 0, y: 0};
-  const mira = {x: 0, y: 0};
-  const botao = document.getElementById('botaoLuz');
-  const legenda = document.getElementById('luzTexto');
-  let tocou = false;
-  let acesa = false;
-  let acendeu = 0;
-  let W = 0;
-  let H = 0;
-  const K = 3; // canvas menor: o desfoque natural deixa a luz macia
-  const medir = () => {
-    W = lanterna.clientWidth;
-    H = lanterna.clientHeight;
-    tela.width = Math.ceil(W / K);
-    tela.height = Math.ceil(H / K);
-    mira.x = alvo.x = W * 0.68;
-    mira.y = alvo.y = H * 0.55;
-  };
-  const apontar = (e) => {
-    tocou = true;
-    const b = lanterna.getBoundingClientRect();
-    alvo.x = e.clientX - b.left;
-    alvo.y = e.clientY - b.top;
-  };
-  lanterna.addEventListener('pointermove', apontar, {passive: true});
-  lanterna.addEventListener('pointerdown', apontar, {passive: true});
-  const alternar = () => {
-    acesa = !acesa;
-    acendeu = performance.now();
-    botao.textContent = acesa ? 'Desligar a lanterna' : 'Ligar a lanterna';
-    botao.setAttribute('aria-pressed', String(acesa));
-    lanterna.classList.toggle('acesa', acesa);
-    legenda.textContent = acesa ? 'Agora mexa a lanterna para encontrar o caminho.' : 'Luz apagada. Clique para ligar a lanterna.';
-    if (quieto) pintar();
-  };
-  botao.addEventListener('click', (e) => { e.stopPropagation(); alternar(); });
-  // No toque, o dedo só mira; quem liga e desliga é o botão
-  let toque = false;
-  lanterna.addEventListener('pointerdown', (e) => { toque = e.pointerType !== 'mouse'; }, {passive: true});
-  lanterna.addEventListener('click', (e) => { if (!toque && !e.target.closest('a,button,.ficha')) alternar(); });
-  addEventListener('resize', medir);
-  medir();
-  const lente = () => {
-    const b = boneco.getBoundingClientRect();
-    const s = lanterna.getBoundingClientRect();
-    return {x: b.left - s.left + b.width * LENTE.x, y: b.top - s.top + b.height * LENTE.y};
-  };
-  const pintar = () => {
-    const o = lente();
-    const tx = Math.max(mira.x, o.x + Math.min(120, W * 0.14));
-    const ty = mira.y;
-    const R = Math.max(110, Math.min(W, H) * 0.24);
-    const ang = Math.atan2(ty - o.y, tx - o.x);
-    const nx = Math.cos(ang + Math.PI / 2);
-    const ny = Math.sin(ang + Math.PI / 2);
-    ctx.setTransform(1 / K, 0, 0, 1 / K, 0, 0);
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = 'rgba(2,2,4,.975)';
-    ctx.fillRect(0, 0, W, H);
-    const idade = performance.now() - acendeu;
-    const brilho = !acesa ? 0 : quieto || idade > 420 ? 1 : Math.sin(idade * 0.06) > -0.2 ? 0.25 + idade / 700 : 0.05;
-    if (!brilho) {
-      if (!quieto) boneco.style.transform = 'rotate(0deg)';
-      ctx.globalAlpha = 1;
-      return;
-    }
-    ctx.globalAlpha = brilho;
-    ctx.globalCompositeOperation = 'destination-out';
-    const g = ctx.createLinearGradient(o.x, o.y, tx, ty);
-    g.addColorStop(0, 'rgba(0,0,0,.95)');
-    g.addColorStop(1, 'rgba(0,0,0,.55)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.moveTo(o.x + nx * 12, o.y + ny * 12);
-    ctx.lineTo(tx + nx * R * 0.95, ty + ny * R * 0.95);
-    ctx.lineTo(tx - nx * R * 0.95, ty - ny * R * 0.95);
-    ctx.lineTo(o.x - nx * 12, o.y - ny * 12);
-    ctx.closePath();
-    ctx.fill();
-    const rad = ctx.createRadialGradient(tx, ty, R * 0.2, tx, ty, R * 1.05);
-    rad.addColorStop(0, 'rgba(0,0,0,1)');
-    rad.addColorStop(0.65, 'rgba(0,0,0,.85)');
-    rad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = rad;
-    ctx.beginPath();
-    ctx.arc(tx, ty, R * 1.05, 0, 7);
-    ctx.fill();
-    ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = 'rgba(255,238,170,.07)';
-    ctx.beginPath();
-    ctx.moveTo(o.x + nx * 12, o.y + ny * 12);
-    ctx.lineTo(tx + nx * R * 0.9, ty + ny * R * 0.9);
-    ctx.lineTo(tx - nx * R * 0.9, ty - ny * R * 0.9);
-    ctx.lineTo(o.x - nx * 12, o.y - ny * 12);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    if (!quieto) boneco.style.transform = `rotate(${Math.max(-5, Math.min(5, (ang * 180) / Math.PI * 0.16))}deg)`;
-  };
-  boneco.addEventListener('load', pintar);
-  const quadroL = (t) => {
-    requestAnimationFrame(quadroL);
-    const b = lanterna.getBoundingClientRect();
-    if (b.bottom < 0 || b.top > innerHeight) return;
-    if (!tocou && !quieto && acesa) {
-      alvo.x = W * (0.66 + Math.sin(t / 1500) * 0.16);
-      alvo.y = H * (0.56 + Math.cos(t / 2100) * 0.2);
-    }
-    mira.x += (alvo.x - mira.x) * 0.14;
-    mira.y += (alvo.y - mira.y) * 0.14;
-    pintar();
-  };
-  if (quieto) pintar();
-  else requestAnimationFrame(quadroL);
-}
-
-// Abertura: em telas largas e baixas, o nome encolhe até não encostar na etiqueta
-{
-  const largo = matchMedia('(min-width: 821px) and (min-aspect-ratio: 1/1)');
-  const ajustarNome = () => {
-    const raiz = document.documentElement;
-    raiz.style.removeProperty('--h1tam');
-    if (!largo.matches) return;
-    const h1 = document.querySelector('#inicio h1');
-    const etq = document.querySelector('#inicio .etiqueta');
-    if (!h1 || !etq) return;
-    const a = h1.getBoundingClientRect();
-    const b = etq.getBoundingClientRect();
-    const livre = b.top - 18 - a.top;
-    if (a.height > livre) {
-      const atual = parseFloat(getComputedStyle(h1).fontSize);
-      raiz.style.setProperty('--h1tam', Math.max(56, Math.floor(atual * livre / a.height)) + 'px');
-    }
-  };
-  ajustarNome();
-  if (document.fonts) document.fonts.ready.then(ajustarNome);
-  addEventListener('resize', ajustarNome);
-}
-
-// WhatsApp fixo: só depois da abertura e nunca junto com o contato
-{
-  const zap = document.getElementById('zapFixo');
-  const inicio = document.getElementById('inicio');
-  const contato = document.getElementById('contato');
-  if (zap && inicio && contato) {
-    const visivel = new Map();
-    const atualizar = () => { zap.classList.toggle('ver', !visivel.get(inicio) && !visivel.get(contato)); if (typeof agendar === 'function') agendar(); };
-    const olho = new IntersectionObserver((itens) => {
-      for (const e of itens) visivel.set(e.target, e.isIntersecting);
-      atualizar();
-    });
-    olho.observe(inicio);
-    olho.observe(contato);
-    // Sobre fundo verde-limão, o botão troca para a versão escura
-    const LIMAO = 'rgb(200, 240, 49)';
-    const fundoEmbaixo = () => {
-      const r = zap.getBoundingClientRect();
-      const pilha = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-      for (const el of pilha) {
-        if (el === zap || zap.contains(el)) continue;
-        const cor = getComputedStyle(el).backgroundColor;
-        if (cor !== 'rgba(0, 0, 0, 0)' && cor !== 'transparent') return cor;
-      }
-      return '';
-    };
-    let pedido = false;
-    const conferirFundo = () => {
-      pedido = false;
-      if (zap.classList.contains('ver')) zap.classList.toggle('escuro', fundoEmbaixo() === LIMAO);
-    };
-    const agendar = () => { if (!pedido) { pedido = true; requestAnimationFrame(conferirFundo); } };
-    addEventListener('scroll', agendar, {passive: true});
-    addEventListener('resize', agendar);
-    document.addEventListener('pointerover', agendar, {passive: true});
-  }
-}
+/* restante do site: tudo fica visível sem isto; a rolagem só desloca as camadas */
+const mexe = (el, de, ate, gatilho) => gsap.fromTo(el, de, {...ate, ease: 'none', scrollTrigger: {trigger: gatilho, start: 'top bottom', end: 'bottom top', scrub: .4}});
+$$('.cena').forEach((c, i) => {
+  mexe(c.querySelector('.palavra'), {xPercent: i % 2 ? -22 : 22}, {xPercent: i % 2 ? 22 : -22}, c);
+  if (!pe) gsap.fromTo(c.querySelector('.pose'), {yPercent: 34, scale: .9}, {yPercent: 0, scale: 1, transformOrigin: '50% 100%', ease: 'power2.out', scrollTrigger: {trigger: c, start: 'top 85%', end: 'top 10%', scrub: .4}});
+});
+$$('[data-y]').forEach(e => mexe(e, {y: -e.dataset.y, rotate: -50}, {y: +e.dataset.y, rotate: 70}, e.closest('.cena')));
+$$('[data-giro]').forEach((a, i) => {
+  const lado = i === 2 ? 1 : -1;
+  gsap.fromTo(a, {transformPerspective: 1400, rotateX: 26, rotateY: lado * 20, y: 90}, {rotateX: 4, rotateY: lado * 9, y: 0, ease: 'power1.out', scrollTrigger: {trigger: a.closest('.projeto'), start: 'top 95%', end: 'top 25%', scrub: .4}});
+});
+if (matchMedia('(hover:hover)').matches) $$('.projeto').forEach(p => {
+  const solta = (x, y) => { p.style.setProperty('--px', x); p.style.setProperty('--py', y); };
+  p.addEventListener('pointermove', e => { const r = p.getBoundingClientRect(); solta((e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1); });
+  p.addEventListener('pointerleave', () => solta(0, 0));
+});
+if (!pe) gsap.fromTo('.processo li', {y: i => 60 + i * 45}, {y: 0, ease: 'power2.out', scrollTrigger: {trigger: '.processo', start: 'top 85%', end: 'top 15%', scrub: .4}});
+gsap.fromTo('.quem img', {rotate: -7, scale: .9}, {rotate: 0, scale: 1, ease: 'power2.out', scrollTrigger: {trigger: '.quem', start: 'top 90%', end: 'top 15%', scrub: .4}});
+gsap.fromTo('.contato h2 span', {xPercent: -30}, {xPercent: 0, ease: 'power2.out', stagger: .1, scrollTrigger: {trigger: '.contato', start: 'top 90%', end: 'top 10%', scrub: .4}});
+if (!pe) gsap.fromTo('.contato .pose', {yPercent: 40}, {yPercent: 0, ease: 'power2.out', scrollTrigger: {trigger: '.contato', start: 'top 80%', end: 'top 5%', scrub: .4}});
+addEventListener('load', () => ScrollTrigger.refresh());
+})();

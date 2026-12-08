@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vitor Higino | Sites, vídeos e Google Meu Negócio</title>
 <meta name="description" content="Crio sites, produzo e edito vídeos e organizo o perfil do seu negócio no Google. Conheça meu trabalho e me chame para conversar.">
-<meta name="theme-color" content="#0f1012">
 <meta property="og:title" content="Vitor Higino | Sites, vídeos e Google Meu Negócio">
 <meta property="og:description" content="Crio sites, produzo e edito vídeos e organizo o perfil do seu negócio no Google. Conheça meu trabalho e me chame para conversar.">
 <meta property="og:type" content="website">
@@ -16,150 +15,123 @@
 <meta property="og:image:alt" content="Vitor Higino: sites, vídeos e Google Meu Negócio, com uma página de site, um botão de play e um pino de mapa em 3D.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://viitor-dev.github.io/portfolio/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Vitor Higino", "url": "https://viitor-dev.github.io/portfolio/", "jobTitle": "Desenvolvedor de páginas web", "image": "https://viitor-dev.github.io/portfolio/img/foto.webp", "sameAs": ["https://www.instagram.com/viitor_higino/", "https://github.com/Viitor-Dev"]}</script>
+<meta name="theme-color" content="#c8f031">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1012'/%3E%3Cpath d='M7 8l6 16h6l6-16h-5l-4 11-4-11z' fill='%23c8f031'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="fontes/anton-400-3.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/bracos.webp" as="image" imagesrcset="img/bracos-m.webp 720w, img/bracos.webp 1254w" imagesizes="(max-width:820px) 94vw, 53vw" fetchpriority="high">
+<link rel="stylesheet" href="estilo.css?v=2">
 <script src="vendor/gsap.min.js" defer></script>
 <script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="app.js" defer></script>
+<script src="app.js?v=2" defer></script>
 </head>
 <body>
+<header class="topo">
+  <nav aria-label="Principal"><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#videos">Vídeos</a><a href="#contato">Contato</a></nav>
+</header>
 <main>
-  <div class="palco" id="palco">
-    <div class="sob" aria-hidden="true"><span>Coisas que<br>eu construí<small>Minha experiência com criação digital</small></span></div>
-  <section class="cartaz" id="inicio" aria-labelledby="titulo">
-    <p class="selo">Portfólio <span>2026</span></p>
-    <h1 id="titulo"><span>Vitor</span> <span>Higino</span></h1>
-
-    <button class="personagem" id="personagem" type="button" aria-label="Cutucar o personagem do Vitor">
-      <img class="pose ativa" data-pose="parado" src="img/pose0.webp" alt="" width="1100" height="1200" fetchpriority="high">
-      <img class="pose" data-pose="surpresa" src="img/pose1.webp" alt="" width="1100" height="1200">
-    </button>
-
-    <p class="balao" aria-hidden="true">interaja comigo</p>
-    <p class="rabisco">como ele<br>fez isso?</p>
-    <svg class="seta" viewBox="0 0 120 80" aria-hidden="true"><path d="M6 12C38 4 86 14 104 60M104 60 80 48M104 60l8-27"/></svg>
-
-    <div class="etiqueta" data-rasgo>
-      <span class="fita" aria-hidden="true"></span>
-      <p class="chamada">Gostou deste site?<br>O seu pode ser assim.</p>
-      <p>Crio sites, produzo e edito vídeos e cuido do seu Google Meu Negócio, para o cliente te encontrar e conhecer o seu trabalho.</p>
-      <nav aria-label="Ações principais">
-        <a class="botao principal" href="#trabalhos">Ver meus projetos</a>
-        <a class="botao" href="#contato">Conversar sobre meu negócio</a>
-      </nav>
+<section class="abertura" id="inicio" aria-labelledby="nome">
+  <div class="palco">
+    <h1 class="nome" id="nome" aria-label="Vitor Higino"><span class="linha" aria-hidden="true"><b>Vitor</b><b>Higino</b></span></h1>
+    <div class="portal" aria-hidden="true">
+      <canvas id="tunel"></canvas>
+      <div class="nome claro"><span class="linha"><b>Vitor</b><b>Higino</b></span></div>
     </div>
-  </section>
-  </div>
-
-  <section class="trabalhos" id="trabalhos" aria-labelledby="t-trabalhos">
-    <h2 id="t-trabalhos">Coisas que eu construí</h2>
-    <p class="intro">Minha experiência com criação digital</p>
-    <div class="parede" id="parede">
-      <article class="poster p-dara ativo" data-nome="Dara Sublimação">
-        <a class="foto" tabindex="-1" href="https://dara-sublimacao-vitrine.conectanegocio.chatgpt.site/" target="_blank" rel="noopener"><img src="img/capa-dara.webp" width="1280" height="720" alt="Vitrine da Dara Sublimação aberta no notebook e no celular, ao lado de canecas e almofadas personalizadas." loading="lazy"></a>
-        <p class="carimbo">Concluído e em uso</p>
-        <h3>Dara Sublimação</h3>
-        <p class="desc">Vitrine digital de produtos personalizados, com catálogo, opções de personalização e encaminhamento do pedido pelo WhatsApp.</p>
-        <a class="ver" href="https://dara-sublimacao-vitrine.conectanegocio.chatgpt.site/" target="_blank" rel="noopener">Conhecer a vitrine</a>
-      </article>
-      <article class="poster p-cole" data-nome="Coletivo Code">
-        <a class="foto" tabindex="-1" href="https://viitor-dev.github.io/coletivo-code/" target="_blank" rel="noopener"><img src="img/capa-coletivo.webp" width="1280" height="720" alt="Turma de desenvolvimento web trabalhando junta em notebooks, com esboços de site na parede." loading="lazy"></a>
-        <p class="carimbo">Atividade de curso</p>
-        <h3>Coletivo Code</h3>
-        <p class="desc">Projeto de curso criado para apresentar nossa turma de desenvolvimento web e sua trajetória.</p>
-        <a class="ver" href="https://viitor-dev.github.io/coletivo-code/" target="_blank" rel="noopener">Conhecer o projeto</a>
-      </article>
-      <article class="poster p-guia" data-nome="Guia de Prompts">
-        <a class="foto" tabindex="-1" href="https://github.com/Viitor-Dev/guia-prompts-ia" target="_blank" rel="noopener"><img src="img/capa-guia.webp" width="1280" height="720" alt="Mesa de trabalho com notebook, caderno de anotações e cartões com os passos para escrever instruções para a IA." loading="lazy"></a>
-        <p class="carimbo">Concluído</p>
-        <h3>Guia de Prompts</h3>
-        <p class="desc">Guia para quem está começando a usar inteligência artificial, com orientações e exemplos para escrever instruções mais claras.</p>
-        <a class="ver" href="https://github.com/Viitor-Dev/guia-prompts-ia" target="_blank" rel="noopener">Ler o guia</a>
-      </article>
+    <div class="formas" aria-hidden="true">
+      <img class="forma f1" src="img/forma1-p.webp" width="486" height="536" alt="" data-prof="34">
+      <img class="forma f2" src="img/forma2-p.webp" width="499" height="483" alt="" data-prof="58">
+      <img class="forma f3" src="img/forma3-p.webp" width="487" height="530" alt="" data-prof="-30">
     </div>
-      </section>
-  <section class="lanterna" id="vale-ermo" aria-labelledby="t-vale">
-    <img class="cena" src="img/capa-vale-ermo.webp" width="1280" height="720" alt="Clínica e capela abandonadas vistas de cima, com um rastro de pegadas que leva até uma porta iluminada de vermelho" loading="lazy">
-    <canvas class="breu" id="breu" aria-hidden="true"></canvas>
-    <div class="vale-texto">
-      <article class="ficha">
-        <p class="status"><span class="ponto" aria-hidden="true"></span>Jogo em desenvolvimento</p>
-        <h2 id="t-vale">Vale Ermo 2</h2>
-        <p class="vale-desc">Um jogo de terror e sobrevivência com visão isométrica. Uma versão de teste já pode ser jogada no navegador.</p>
-        <dl class="dados">
-          <div><dt>Gênero</dt><dd>Terror e sobrevivência</dd></div>
-          <div><dt>Visão</dt><dd>Isométrica</dd></div>
-          <div><dt>Onde jogar</dt><dd>No navegador</dd></div>
-        </dl>
-        <a class="botao sangue jogar" href="https://vale-ermo-coop.onrender.com/" target="_blank" rel="noopener">Jogar a versão de teste <span class="seta-ext" aria-hidden="true">↗</span></a>
-        <p class="nota">Abre em uma nova aba.</p>
-      </article>
-      <div class="dica-luz">
-        <p id="luzTexto">Luz apagada. Clique para ligar a lanterna.</p>
-        <button class="botao luz" id="botaoLuz" type="button" aria-pressed="false">Ligar a lanterna</button>
+    <div class="faixas" aria-hidden="true">
+      <div class="faixa a"><p></p></div>
+      <div class="faixa b"><p></p></div>
+    </div>
+    <div class="vitor"><img src="img/bracos.webp" srcset="img/bracos-m.webp 720w, img/bracos.webp 1254w" sizes="(max-width:820px) 94vw, 53vw" width="1254" height="1254" alt="Personagem 3D do Vitor de braços cruzados, com jaqueta preta brilhante." fetchpriority="high"></div>
+    <img class="forma perto" src="img/forma4-p.webp" width="251" height="556" alt="" data-prof="120" aria-hidden="true">
+    <div class="chamada">
+      <p class="frase">Seu negócio aparecendo do jeito <em>certo</em>.</p>
+      <div class="acao">
+        <p>Crio sites, produzo e edito vídeos e cuido do seu Google Meu Negócio.</p>
+        <div class="botoes"><a class="botao cheio" href="https://wa.me/558398804699" target="_blank" rel="noopener">Chamar no WhatsApp</a><a class="botao" href="#projetos">Ver projetos</a></div>
       </div>
     </div>
-    <img class="com-lanterna" id="comLanterna" src="img/pose4.webp" width="943" height="1248" alt="" loading="lazy">
-  </section>
+  </div>
+</section>
+<section class="servicos" id="servicos" aria-labelledby="t-serv">
+  <h2 id="t-serv">O que eu faço pelo seu <em>negócio</em></h2>
+  <article class="cena sites">
+    <p class="palavra" aria-hidden="true">Sites</p>
+    <div class="disco" aria-hidden="true"></div>
+    <img class="pose" src="img/notebook.webp" srcset="img/notebook-m.webp 720w, img/notebook.webp 1100w" sizes="(max-width:820px) 94vw, 53vw" width="1100" height="1100" alt="Vitor em 3D apontando para um site aberto no notebook." loading="lazy">
+    <img class="solta s1" src="img/forma2-p.webp" width="499" height="483" alt="" loading="lazy" data-y="-160">
+    <div class="texto"><h3>Sites com a <em>sua</em> cara</h3><p>Portfólio, site de venda ou vitrine digital, com visual próprio e contato direto pelo WhatsApp.</p></div>
+  </article>
+  <article class="cena videos-s inverte">
+    <p class="palavra" aria-hidden="true">Vídeos</p>
+    <div class="disco" aria-hidden="true"></div>
+    <img class="pose" src="img/camera.webp" srcset="img/camera-m.webp 720w, img/camera.webp 1100w" sizes="(max-width:820px) 94vw, 53vw" width="1100" height="1100" alt="Vitor em 3D segurando uma câmera de vídeo." loading="lazy">
+    <div class="texto"><h3>Vídeos, do roteiro à <em>edição</em></h3><p>Vídeos para apresentar seu negócio, seus produtos ou uma ideia, do roteiro à versão final.</p><p>Já gravou? Você manda a gravação e eu cuido dos cortes, da cor, do som e das legendas.</p></div>
+  </article>
+  <article class="cena google">
+    <p class="palavra" aria-hidden="true">Google</p>
+    <div class="disco" aria-hidden="true"></div>
+    <img class="pose" src="img/mapa.webp" srcset="img/mapa-m.webp 720w, img/mapa.webp 1100w" sizes="(max-width:820px) 94vw, 53vw" width="1100" height="1100" alt="Vitor em 3D com um pino de mapa flutuando sobre a mão." loading="lazy">
+    <img class="solta s2" src="img/forma1-p.webp" width="486" height="536" alt="" loading="lazy" data-y="-190">
+    <div class="texto"><h3>Seu negócio no <em>mapa</em></h3><p>Crio e organizo seu Google Meu Negócio, com fotos, horário e endereço. Ele fica no seu nome.</p><p class="miudo">Para negócios que atendem o cliente pessoalmente.</p></div>
+  </article>
+</section>
 
-  <section class="servicos" id="servicos" aria-labelledby="t-serv">
-    <h2 id="t-serv">Seu negócio aparecendo do jeito certo</h2>
-    <p class="serv-intro">Você pode começar por um serviço ou juntar todos. Me conta como está o seu negócio hoje e a gente vê o que faz sentido.</p>
-    <ul class="modos">
-      <li><span class="fita" aria-hidden="true"></span><h3>Sites</h3><p>Portfólio, site de venda ou vitrine digital, com visual próprio e contato direto pelo WhatsApp.</p></li>
-      <li><span class="fita" aria-hidden="true"></span><h3>Criação de vídeos</h3><p>Vídeos para apresentar seu negócio, seus produtos ou uma ideia, do roteiro à versão final.</p></li>
-      <li><span class="fita" aria-hidden="true"></span><h3>Edição de vídeos</h3><p>Você manda a gravação e eu cuido dos cortes, da cor, do som e das legendas.</p></li>
-      <li><span class="fita" aria-hidden="true"></span><h3>Google Meu Negócio</h3><p>Crio e organizo seu perfil no Google, com fotos, horário e endereço. Ele fica no seu nome. Para negócios que atendem o cliente pessoalmente.</p></li>
-    </ul>
-    <a class="botao principal serv-cta" href="#contato">Vamos conversar sobre seu negócio?</a>
-  </section>
-  <section class="bastidores" id="bastidores" aria-labelledby="t-bast">
-    <h2 id="t-bast">Como eu desenvolvo</h2>
-    <div class="bast-texto">
-      <p>Cada projeto começa com um objetivo: o que precisa ser apresentado, para quem e como a pessoa vai usar o site. A partir disso, organizo as ideias e as referências para orientar a criação.</p>
-      <p>No desenvolvimento, uso ferramentas atuais, entre elas a inteligência artificial, para ganhar agilidade. Eu defino a estrutura, o visual e os textos, testo cada funcionalidade e ajusto o que for preciso antes da entrega.</p>
-    </div>
-    <h3 class="como">Bastidores deste portfólio</h3>
-    <ol class="truques">
-      <li><strong>O papel rasgado</strong><span>A abertura vira duas folhas. A rolagem abre o rasgo de cima para baixo, com fibra, dobra e pedaços de papel soltos.</span></li>
-      <li><strong>A lanterna</strong><span>Um clique liga. O feixe sai da lanterna do personagem e aponta para o mouse ou o dedo, recortando o escuro em tempo real.</span></li>
-      <li><strong>O personagem</strong><span>Ilustrado a partir da minha foto com uma ferramenta de IA e recortado como adesivo. Ele reage ao ponteiro e ao clique.</span></li>
-    </ol>
-  </section>
+<section class="projetos" id="projetos" aria-labelledby="t-proj">
+  <h2 id="t-proj">Projetos que você pode <em>abrir</em> agora</h2>
+  <div class="grade">
+    <a class="projeto natal" href="https://viitor-dev.github.io/prototipo-natal-estudo/" target="_blank" rel="noopener"><div class="info"><h3>Natal Coca-Cola</h3><p>Estudo conceitual, sem ligação com a marca. Dá pra descongelar a garrafa com o mouse e montar uma lata com seu nome.</p><span class="abrir">Abrir o estudo</span></div><div class="aparelhos" data-giro><div class="tela"><img src="img/natal-pc.webp" width="1200" height="750" alt="Página inicial do estudo de Natal, com uma garrafa congelada sobre fundo vermelho." loading="lazy"></div><div class="cel"><img src="img/natal-cel.webp" width="480" height="1039" alt="" loading="lazy"></div></div></a>
+    <a class="projeto dara" href="https://dara-sublimacao-vitrine.conectanegocio.chatgpt.site/" target="_blank" rel="noopener"><div class="info"><h3>Dara Sublimação</h3><p>Vitrine de produtos personalizados, com o pedido encaminhado pelo WhatsApp.</p><span class="abrir">Abrir a vitrine</span></div><div class="aparelhos" data-giro><div class="tela"><img src="img/dara-pc.webp" width="1200" height="750" alt="Página inicial da vitrine da Dara Sublimação." loading="lazy"></div><div class="cel"><img src="img/dara-cel.webp" width="480" height="1039" alt="" loading="lazy"></div></div></a>
+    <a class="projeto vale" href="https://vale-ermo-coop.onrender.com/" target="_blank" rel="noopener"><img class="fundo" src="img/vale.webp" width="1280" height="720" alt="Clínica e capela abandonadas vistas de cima, com pegadas até uma porta iluminada de vermelho." loading="lazy"><div class="info"><h3>Vale Ermo 2</h3><p>Meu jogo de terror e sobrevivência, em desenvolvimento. A versão de teste roda no navegador e pode demorar um pouco para abrir.</p><span class="abrir">Jogar a versão de teste</span></div></a>
+    <a class="projeto coletivo" href="https://viitor-dev.github.io/coletivo-code/" target="_blank" rel="noopener"><div class="info"><h3>Coletivo Code</h3><p>Site feito no curso para apresentar nossa turma de desenvolvimento web.</p><span class="abrir">Abrir o projeto</span></div><div class="aparelhos" data-giro><div class="tela"><img src="img/coletivo-pc.webp" width="1200" height="750" alt="Página inicial do Coletivo Code, com a turma em forma de estátuas." loading="lazy"></div><div class="cel"><img src="img/coletivo-cel.webp" width="480" height="1039" alt="" loading="lazy"></div></div></a>
+  </div>
+  <p class="mais">Tem também o <a href="https://github.com/Viitor-Dev/guia-prompts-ia" target="_blank" rel="noopener">Guia de Prompts</a>, para quem está começando a usar inteligência artificial.</p>
+</section>
 
-  <section class="quem" id="quem" aria-labelledby="t-quem">
-    <figure class="polaroide"><img src="img/vitor.jpg" width="636" height="630" alt="Vitor Higino sorrindo em uma selfie ao pôr do sol." loading="lazy"></figure>
-    <div>
-      <h2 id="t-quem">Quem é o Vitor</h2>
-      <p class="apresenta">Sou Vitor Higino, técnico em informática e estudante de desenvolvimento de páginas web. Tenho interesse em interfaces, jogos e experiências interativas. Desenvolvo sites e projetos interativos, produzo e edito vídeos e ajudo negócios a se organizarem no Google.</p>
-      <ul class="tags">
-        <li class="area">Programação de páginas web <small>Senac PB, em andamento</small></li>
-        <li class="area">Técnico em informática <small>Pronatec PB, 2017</small></li>
-        <li class="area">Introdução à cibersegurança <small>Santander Open Academy, em andamento</small></li>
-      </ul>
-      <p class="ferr"><b>Tecnologias:</b> HTML, CSS e JavaScript</p>
-      <p class="ferr"><b>Ferramentas de apoio:</b> Claude Code, Codex e Antigravity</p>
-    </div>
-  </section>
+<section class="videos" id="videos" aria-labelledby="t-vid">
+  <h2 id="t-vid">Aperte o <em>play</em></h2>
+  <ul class="fones">
+    <li><button class="fone" type="button" data-video="video/dez.mp4" aria-label="Assistir: Só 1 em cada 10"><video src="video/dez-loop.mp4" poster="img/v-dez.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span></button><p>Só 1 em cada 10</p></li>
+    <li><button class="fone" type="button" data-video="video/natal.mp4" aria-label="Assistir: E se a Coca-Cola tivesse um site natalino?"><video src="video/natal-loop.mp4" poster="img/v-natal.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span></button><p>E se a Coca-Cola tivesse um site natalino?</p></li>
+    <li><button class="fone" type="button" data-video="video/bastidores.mp4" aria-label="Assistir: Bastidores de um vídeo animado"><video src="video/bastidores-loop.mp4" poster="img/v-bastidores.webp" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span class="play" aria-hidden="true"></span></button><p>Bastidores de um vídeo animado</p></li>
+  </ul>
+</section>
 
-  <section class="final" id="contato" aria-labelledby="t-final">
-    <img class="aponta" src="img/pose3.webp" width="1233" height="1251" alt="" loading="lazy">
-    <div>
-      <h2 id="t-final">Bora conversar?</h2>
-      <p class="final-texto">Quer um site, um vídeo ou organizar seu negócio no Google? Me conta o que você precisa e a gente conversa sobre as possibilidades.</p>
-      <a class="zap" href="https://wa.me/558398804699" target="_blank" rel="noopener"><img src="img/icones/whatsapp.svg" width="28" height="28" alt="">Conversar pelo WhatsApp</a>
-      <ul class="redes" aria-label="Redes sociais">
-        <li><a href="https://www.instagram.com/viitor_higino/" target="_blank" rel="noopener"><img src="img/icones/instagram.svg" width="22" height="22" alt="">Instagram</a></li>
-        <li><a href="https://github.com/Viitor-Dev" target="_blank" rel="noopener"><img src="img/icones/github.svg" width="22" height="22" alt="">GitHub</a></li>
-        <!-- LINKEDIN: oculto até Vitor enviar o endereço. Para mostrar, troque ENDERECO e tire o comentário:
-        <li><a href="ENDERECO" target="_blank" rel="noopener"><img src="img/icones/linkedin.svg" width="22" height="22" alt="">LinkedIn</a></li> -->
-      </ul>
-    </div>
-  </section>
+<section class="processo" aria-labelledby="t-proc">
+  <h2 id="t-proc">Da conversa à <em>entrega</em></h2>
+  <ol>
+    <li><h3>Conversa</h3><p>Você me conta o que precisa e como está o seu negócio hoje.</p></li>
+    <li><h3>Proposta</h3><p>Eu digo o que faz sentido, com prazo e valor.</p></li>
+    <li><h3>Criação</h3><p>Monto a primeira versão com o seu material.</p></li>
+    <li><h3>Seu OK</h3><p>Você vê tudo antes e pede os ajustes.</p></li>
+    <li><h3>Entrega</h3><p>Só vai pro ar depois que você aprovar.</p></li>
+  </ol>
+</section>
+
+<section class="quem" aria-labelledby="t-quem">
+  <img src="img/foto.webp" width="636" height="630" alt="Vitor Higino sorrindo em uma selfie ao pôr do sol." loading="lazy">
+  <div>
+    <h2 id="t-quem">O Vitor de <em>verdade</em></h2>
+    <p>Sou desenvolvedor de páginas web, formado pelo Senac PB, e técnico em informática. Desenvolvo sites e projetos interativos, produzo e edito vídeos e ajudo negócios a se organizarem no Google.</p>
+    <p>Uso ferramentas atuais, entre elas a inteligência artificial, para ganhar agilidade. A estrutura, o visual e os testes passam por mim antes da entrega.</p>
+  </div>
+</section>
+
+<section class="contato" id="contato" aria-labelledby="t-cont">
+  <div class="disco" aria-hidden="true"></div>
+  <h2 id="t-cont"><span>Bora</span> <span>conversar?</span></h2>
+  <img class="pose" src="img/apontando.webp" srcset="img/apontando-m.webp 720w, img/apontando.webp 1100w" sizes="(max-width:820px) 94vw, 53vw" width="1100" height="1100" alt="Vitor em 3D sorrindo e apontando para o botão do WhatsApp." loading="lazy">
+  <div class="fecha">
+    <p>Quer um site, um vídeo ou organizar seu negócio no Google? Me conta o que você precisa e a gente conversa sobre as possibilidades.</p>
+    <a class="botao cheio grande" href="https://wa.me/558398804699" target="_blank" rel="noopener"><img src="img/icones/whatsapp.svg" width="28" height="28" alt="">Chamar no WhatsApp</a>
+    <p class="redes"><a href="https://www.instagram.com/viitor_higino/" target="_blank" rel="noopener">Instagram</a><a href="https://github.com/Viitor-Dev" target="_blank" rel="noopener">GitHub</a></p>
+  </div>
+</section>
 </main>
-<a class="zap-fixo" id="zapFixo" href="https://wa.me/558398804699" target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><img src="img/icones/whatsapp.svg" width="26" height="26" alt=""><span>WhatsApp</span></a>
+<dialog id="cinema" aria-label="Vídeo"><button type="button" class="fechar" aria-label="Fechar vídeo">Fechar</button><video controls playsinline preload="none"></video></dialog>
 </body>
 </html>
