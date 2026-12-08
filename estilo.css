@@ -175,12 +175,13 @@ h3{margin:0;font:400 clamp(30px,3vw,44px)/1 var(--titulo);text-transform:upperca
 .servicos{padding:clamp(64px,10vh,110px) var(--borda);background:var(--asfalto);display:grid;gap:22px;justify-items:start}
 .servicos h2{color:var(--papel);max-width:20ch}
 .serv-intro{margin:0;max-width:56ch;font-size:19px}
-.modos{list-style:none;margin:26px 0 10px;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.modos{list-style:none;margin:26px 0 10px;padding:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .modos li{position:relative;padding:40px 22px 24px;background:var(--papel);color:var(--tinta);filter:drop-shadow(7px 9px 0 rgba(0,0,0,.5))}
 .modos li:nth-child(1){transform:rotate(-1.2deg)}
 .modos li:nth-child(2){transform:rotate(.8deg);background:var(--limao)}
 .modos li:nth-child(2) .fita{background:rgba(233,229,218,.9)}
 .modos li:nth-child(3){transform:rotate(-.6deg)}
+.modos li:nth-child(4){transform:rotate(1deg)}
 .modos h3{font-size:clamp(30px,3vw,42px)}
 .modos p{margin:10px 0 0;font-size:17px}
 .botao.serv-cta{flex:none;margin-top:14px;background:var(--limao);color:var(--tinta);box-shadow:none;padding:12px 24px}
